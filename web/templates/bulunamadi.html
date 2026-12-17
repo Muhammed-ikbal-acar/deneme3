@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block baslik %}Bulunamadı{% endblock %}
+
+{% block icerik %}
+<section class="bulunamadi">
+  <p class="buyuk-sayi">404</p>
+  <h1>Kitap bulunamadı</h1>
+  <p>Aradığınız kitap silinmiş ya da hiç eklenmemiş olabilir.</p>
+  <p><a class="dugme" href="{{ url_for('ana_sayfa') }}">Bütün kitaplara dön</a></p>
+</section>
+{% endblock %}

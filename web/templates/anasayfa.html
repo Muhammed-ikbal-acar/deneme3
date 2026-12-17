@@ -1,0 +1,14 @@
+{# Karşılama alanı. kitaplar.html bunu {% include %} ile sayfanın başına koyar;
+   include edilen şablon, çağıran sayfanın değişkenlerini (kitaplar) görür. #}
+<section class="karsilama">
+  <p class="ustbaslik">Küçük bir kütüphane</p>
+  <h1>Kitaplar</h1>
+  <p class="giris">
+    Kitapları buradan gezebilir, bir kitabın ayrıntı sayfasını açabilir
+    ve tarayıcıdan yeni kitap ekleyebilirsiniz.
+  </p>
+  <div class="eylemler">
+    <a class="dugme" href="{{ url_for('yeni_kitap_formu') }}">Yeni kitap ekle</a>
+    <span class="sayac"><strong>{{ kitaplar|length }}</strong> kitap kayıtlı</span>
+  </div>
+</section>

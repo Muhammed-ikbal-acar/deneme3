@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block baslik %}Kitap ekle{% endblock %}
+
+{% block icerik %}
+<p class="ustbaslik">Yeni kayıt</p>
+<h1>Kitap ekle</h1>
+<div class="form-kart">
+  {% if hata %}
+  <p class="hata" role="alert">{{ hata }}</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('yeni_kitap_kaydet') }}">
+    <p><label><span>Başlık</span> <input name="baslik"></label></p>
+    <p><label><span>Yazar</span> <input name="yazar" value="{{ yazar }}"></label></p>
+    <button type="submit" name="kaydet">Kaydet</button>
+  </form>
+</div>
+{% endblock %}

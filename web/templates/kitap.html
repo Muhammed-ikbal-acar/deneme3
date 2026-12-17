@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block baslik %}{{ kitap.baslik }}{% endblock %}
+
+{% block icerik %}
+<p class="yol"><a href="{{ url_for('ana_sayfa') }}">&larr; Bütün kitaplar</a></p>
+<article class="kitap-ayrinti">
+  <div class="kapak buyuk kapak-{{ kitap.id % 6 }}" aria-hidden="true">{{ kitap.baslik[:1] }}</div>
+  <div>
+    <h1>{{ kitap.baslik }}</h1>
+    <dl class="bilgi">
+      <div>
+        <dt>Yazar</dt>
+        <dd>{{ kitap.yazar or "Belirtilmemiş" }}</dd>
+      </div>
+      {% if kitap.yil %}
+      <div>
+        <dt>Yıl</dt>
+        <dd>{{ kitap.yil }}</dd>
+      </div>
+      {% endif %}
+    </dl>
+  </div>
+</article>
+{% endblock %}

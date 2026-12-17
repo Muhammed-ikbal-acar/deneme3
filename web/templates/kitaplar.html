@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+{% include "anasayfa.html" %}
+<ul class="kitap-izgara">
+  {% for kitap in kitaplar %}
+  <li>
+    <a class="kitap-kart" href="{{ url_for('kitap_sayfasi', kitap_id=kitap.id) }}">
+      <span class="kapak kapak-{{ kitap.id % 6 }}" aria-hidden="true">{{ kitap.baslik[:1] }}</span>
+      <div>
+        <h2>{{ kitap.baslik }}</h2>
+        <p>{{ kitap.yazar or "Yazar belirtilmemiş" }}</p>
+        {% if kitap.yil %}<span class="etiket">{{ kitap.yil }}</span>{% endif %}
+      </div>
+    </a>
+  </li>
+  {% else %}
+  <li class="bos">Henüz kitap yok.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

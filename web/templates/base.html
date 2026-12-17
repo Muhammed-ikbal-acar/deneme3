@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}Kütüphane{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stil.css') }}">
+</head>
+<body>
+  <header class="ust">
+    <div class="kap">
+      <a class="marka" href="{{ url_for('ana_sayfa') }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/>
+          <path d="M4 20a2 2 0 0 0 2 2h12v-4"/>
+          <path d="M9 8h6"/>
+        </svg>
+        Kütüphane
+      </a>
+      <nav aria-label="Ana menü">
+        <a href="{{ url_for('ana_sayfa') }}"{% if request.path == '/' %} aria-current="page"{% endif %}>Bütün kitaplar</a>
+        <a href="{{ url_for('yeni_kitap_formu') }}"{% if request.path == '/yeni' %} aria-current="page"{% endif %}>Kitap ekle</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    {% block icerik %}{% endblock %}
+  </main>
+  <footer class="alt">
+    <div class="kap">charly</div>
+  </footer>
+</body>
+</html>
